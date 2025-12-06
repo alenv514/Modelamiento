@@ -125,9 +125,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     $precio = trim($_POST['precio'] ?? '');
     $temp_file = trim($_POST['temp_file'] ?? '');
 
-    // Asignar un ID de usuario por defecto si no existe
-    $userId = isset($_SESSION['ID_USU']) ? $_SESSION['ID_USU'] : 1;
-    $userNick = isset($_SESSION['NIC_USU']) ? $_SESSION['NIC_USU'] : 'user_' . time();
+    // Verificar sesión estrictamente
+    if (!isset($_SESSION['ID_USU'])) {
+        if ($isXHR) {
+            http_response_code(401);
+            echo json_encode(['error' => 'Debes iniciar sesión para publicar.']);
+            exit;
+        }
+        $_SESSION['msg'] = 'Debes iniciar sesión.';
+        header('Location: /Proyecto-Modelamiento/AppModel/login.php');
+        exit;
+    }
+    $userId = $_SESSION['ID_USU'];
+    $userNick = isset($_SESSION['NIC_USU']) ? $_SESSION['NIC_USU'] : 'user_' . $userId;
 
     // Resto de validaciones de campos
     if ($nombre === '' || $descripcion === '' || $precio === '' || $temp_file === '') {
@@ -239,6 +249,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         exit;
     }
 }
+
 
 // Página: formulario y JS (permite subir temporal sin sesión)
 ?>

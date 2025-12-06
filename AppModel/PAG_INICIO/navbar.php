@@ -20,6 +20,7 @@ function renderNavbar()
         ['href' => $base_url . '/USUARIO/VER_PRODUCTOS.php', 'icon' => '&#128722;', 'label' => 'Ver productos'],
     ];
     if ($isUser || $isMod || $isAdmin) {
+        $items[] = ['href' => $base_url . '/USUARIO/chat.php', 'icon' => '&#128172;', 'label' => 'Mis Chats'];
         $items[] = ['href' => $base_url . '/USUARIO/REVISAR_ESTADISTICAS.php', 'icon' => '&#128202;', 'label' => 'Estadísticas'];
     }
     if ($isUser || $isAdmin) {

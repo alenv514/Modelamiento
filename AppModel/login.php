@@ -77,6 +77,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 if ($ok) {
                     session_regenerate_id(true);
                     $_SESSION['usuario'] = $row['NIC_USU'];
+                    $_SESSION['id_usuario'] = $row['ID_USU']; // Guardar ID real del usuario
+                    $_SESSION['ID_USU'] = $row['ID_USU']; // Compatibilidad
+                    $_SESSION['NIC_USU'] = $row['NIC_USU']; // Compatibilidad
                     $_SESSION['tipo_usuario'] = $row['nombre_tipo'] ?? '';
                     $_SESSION['tipo_id'] = $row['ID_TIP_USU'] ?? null;
 
@@ -101,8 +104,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 } else {
                     $error = "Usuario o contraseña incorrectos";
                 }
-            } else {
-                // Si está bloqueado, no intentar autenticar; el $error ya contiene el mensaje de baneo
             }
         } else {
             $error = "Usuario o contraseña incorrectos";
